@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pannello Gestore — Rubino Rosso</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo.png">
+<style>
+:root{--ruby:#9c1b2f;--ruby-d:#7d1324;--gold:#b08a46;--ink:#23201e;--soft:#6d655d;--line:#e6ddcf;--bg:#f4f1ea;--card:#fff;--ok:#2f9e5e;--chip:#f1e7d6;}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+.wrap{max-width:780px;margin:0 auto;padding:0 14px 70px}
+.top{background:linear-gradient(120deg,var(--ruby-d),var(--ruby));color:#fff;padding:12px 0}
+.top .wrap{display:flex;align-items:center;gap:10px}
+.top img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #f2d9b0}
+.top h1{font-size:16px;margin:0;font-weight:800}.top .sub{font-size:12px;opacity:.9}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid var(--line);background:#fff;color:var(--ruby);font:inherit;font-weight:700;font-size:13px;padding:9px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--ruby);color:#fff;border-color:var(--ruby)}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 6px 18px rgba(124,19,36,.05)}
+.row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+label{font-size:12.5px;font-weight:700;color:var(--soft);display:block;margin:0 0 4px}
+input,textarea,select{width:100%;font:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:56px;resize:vertical}
+.btn{border:0;border-radius:10px;font:inherit;font-weight:800;padding:11px 15px;cursor:pointer}
+.btn.primary{background:var(--ruby);color:#fff}.btn.gold{background:var(--gold);color:#2c2109}
+.btn.ghost{background:#f1ece2;color:var(--ruby)}.btn.sm{padding:7px 11px;font-size:13px;border-radius:8px}
+.btn.block{width:100%;font-size:16px}.btn:disabled{opacity:.5;cursor:default}
+.catbar{display:flex;gap:8px;align-items:center;margin-bottom:6px}.catbar select{flex:1}
+.dish{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px}
+.dish .nm{font-weight:700;font-size:15px}.dish .ig{font-size:12.5px;color:var(--soft);margin-top:1px}
+.dish .alg{display:inline-flex;gap:3px;margin-top:4px;flex-wrap:wrap}
+.dish .alg i{font-style:normal;font-size:10px;font-weight:700;color:var(--ruby-d);background:var(--chip);border:1px solid #e0cfa8;min-width:16px;height:16px;line-height:14px;text-align:center;border-radius:50%}
+.dish .pr{margin-left:auto;font-weight:800;color:var(--ruby);white-space:nowrap}
+.dish.off{opacity:.5}
+.dish .acts{display:flex;gap:6px;margin-left:8px}
+.icbtn{border:1px solid var(--line);background:#faf6ef;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:13px}
+.editor{border:2px solid var(--gold);border-radius:14px;padding:14px;margin:12px 0;background:#fffdf8;display:none}.editor.on{display:block}
+.editor h3{margin:0 0 10px;color:var(--ruby);font-size:16px}.field{margin-bottom:12px}
+.alg-pick{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.alg-pick .p{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 2px 6px;text-align:center;cursor:pointer;user-select:none}
+.alg-pick .p .num{font-weight:800;font-size:14px;color:var(--ruby-d)}
+.alg-pick .p .lb{font-size:8.5px;color:var(--soft);line-height:1.05;margin-top:2px;display:block}
+.alg-pick .p.sel{background:var(--ruby);border-color:var(--ruby)}.alg-pick .p.sel .num,.alg-pick .p.sel .lb{color:#fff}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700}.switch input{width:auto}
+.euro{position:relative}.euro input{padding-left:26px}.euro::before{content:"€";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--soft);font-weight:700}
+.hint{font-size:12.5px;color:var(--soft);margin-top:4px}
+.note{background:#fff6e8;border:1px solid #f0dcb8;color:#7a5a1e;border-radius:10px;padding:10px 12px;font-size:13px;margin:10px 0}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ruby);color:#fff;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1}.toast.err{background:#b23b37}
+.sech{font-weight:800;color:var(--ruby);margin:14px 0 6px;font-size:15px}
+.linerow{display:flex;gap:8px;margin-bottom:7px}.linerow input.nm{flex:1}.linerow input.pr{width:84px}
+.gate{max-width:360px;margin:50px auto;padding:0 16px}
+.pin-in{width:100%;font-size:20px;text-align:center;letter-spacing:6px;padding:14px}
+.badge-day{display:inline-block;background:#eef7f0;color:#1d7a46;border:1px solid #bfe3cd;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.msg{font-size:13px;margin-top:8px;color:#b23b37;display:none}.msg.show{display:block}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <img src="/assets/logo.png" alt="">
+  <div><h1>Pannello Gestore</h1><div class="sub">Rubino Rosso · menu online</div></div>
+</div></div>
+
+<!-- PIN -->
+<div class="gate" id="gate">
+  <div class="card">
+    <h2 style="margin:0 0 6px;color:var(--ruby)">Accesso gestore</h2>
+    <p class="hint">Inserisci il PIN per modificare il menu.</p>
+    <input class="pin-in" id="pin" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off">
+    <button class="btn primary block" id="enter" style="margin-top:12px">Entra</button>
+    <div class="msg" id="pinErr">PIN errato.</div>
+  </div>
+</div>
+
+<div class="wrap" id="app" style="display:none">
+  <div class="tabs">
+    <button class="on" data-t="std">🍽 Menù Standard</button>
+    <button data-t="lav">📅 Pranzo Lavoro</button>
+    <button data-t="alg">⚠️ Allergeni</button>
+    <button data-t="set">⚙️ Impostazioni</button>
+  </div>
+
+  <div id="emptyBox"></div>
+
+  <!-- STANDARD -->
+  <div class="view on" id="v-std">
+    <div class="catbar">
+      <select id="cat"></select>
+      <button class="btn gold sm" id="addDish">+ Aggiungi</button>
+    </div>
+    <div id="list"></div>
+    <div class="editor" id="editor">
+      <h3 id="edTitle">Nuovo piatto</h3>
+      <div class="field"><label>Nome del piatto</label><input id="f-nome" placeholder="es. Margherita"></div>
+      <div class="field"><label>Alimenti / ingredienti <span style="font-weight:400">(per le pizze: mozzarella, prosciutto…)</span></label><textarea id="f-ingr" placeholder="es. pomodoro, fior di latte, basilico"></textarea></div>
+      <div class="field"><label>Allergeni <span style="font-weight:400">(tocca per selezionare)</span></label><div class="alg-pick" id="algpick"></div></div>
+      <div class="field row2">
+        <div class="euro" style="width:130px"><label>Prezzo</label><input id="f-prezzo" inputmode="decimal" placeholder="7"></div>
+        <label class="switch" style="margin-top:18px"><input type="checkbox" id="f-disp" checked> Disponibile</label>
+      </div>
+      <div class="row2"><button class="btn primary" id="saveDish">Salva piatto</button><button class="btn ghost" id="cancelDish">Annulla</button></div>
+    </div>
+  </div>
+
+  <!-- PRANZO LAVORO -->
+  <div class="view" id="v-lav">
+    <div class="note">Il <b>Pranzo Lavoro</b> si riscrive ogni giorno: compili e premi <b>Salva menu di oggi</b>. Si mostra ai clienti solo nei <b>giorni feriali a pranzo</b> (i festivi li salta da solo).</div>
+    <span class="badge-day" id="todayLbl">📅 Oggi</span>
+    <div class="card">
+      <button class="btn ghost sm" id="copyPrev">📋 Riusa quello salvato</button>
+      <div class="sech">Primi del giorno</div><div id="lp"></div><button class="btn ghost sm" data-add="lp">+ riga</button>
+      <div class="sech">Secondi del giorno</div><div id="ls"></div><button class="btn ghost sm" data-add="ls">+ riga</button>
+      <div class="sech">Contorni</div><div id="lc"></div><button class="btn ghost sm" data-add="lc">+ riga</button>
+      <div class="sech">Consigli dello chef (con prezzo)</div><div id="lch"></div><button class="btn ghost sm" data-add="lch">+ riga</button>
+      <div class="sech">Formule (prezzo)</div>
+      <div class="linerow"><input class="nm" value="Menù Completo" disabled><input class="pr" id="fo-completo"></div>
+      <div class="linerow"><input class="nm" value="Menù Primo" disabled><input class="pr" id="fo-primo"></div>
+      <div class="linerow"><input class="nm" value="Menù Secondo" disabled><input class="pr" id="fo-secondo"></div>
+      <button class="btn primary block" style="margin-top:12px" id="saveLav">💾 Salva menu di oggi</button>
+    </div>
+  </div>
+
+  <!-- ALLERGENI -->
+  <div class="view" id="v-alg">
+    <div class="note">Legenda allergeni (1–14) mostrata in fondo al menu. Di solito resta fissa.</div>
+    <div class="card" id="algList"></div>
+    <button class="btn primary block" id="saveAlg">Salva allergeni</button>
+  </div>
+
+  <!-- IMPOSTAZIONI -->
+  <div class="view" id="v-set">
+    <div class="card">
+      <div class="field"><label>Nome locale</label><input id="st-nome"></div>
+      <div class="field"><label>Sottotitolo</label><input id="st-sotto" placeholder="Ristorante · Pizzeria"></div>
+      <div class="field"><label>Città</label><input id="st-citta"></div>
+      <div class="field"><label>Contatti (piè di pagina)</label><input id="st-contatti"></div>
+      <div class="field row2">
+        <div style="flex:1"><label>Pranzo dalle</label><input id="st-da" placeholder="11:30"></div>
+        <div style="flex:1"><label>alle</label><input id="st-al" placeholder="15:00"></div>
+      </div>
+      <div class="field"><label>Giorni festivi/chiusure extra <span style="font-weight:400">(oltre a quelli nazionali già automatici) — formato gg/mm separati da virgola</span></label>
+        <input id="st-festivi" placeholder="es. 24/06, 15/08"></div>
+      <button class="btn primary block" id="saveSet">Salva impostazioni</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/assets/seed.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var ALG=[["1","Glutine"],["2","Crostacei"],["3","Uova"],["4","Pesce"],["5","Arachidi"],["6","Soia"],["7","Latte"],["8","Frutta guscio"],["9","Sedano"],["10","Senape"],["11","Sesamo"],["12","Solfiti"],["13","Lupini"],["14","Molluschi"]];
+  var PIN='', M=null, editIndex=-1, picked=[];
+  function toast(m,err){var t=$('#toast');t.textContent=m;t.className='toast show'+(err?' err':'');setTimeout(function(){t.className='toast'},1700);}
+  function clone(o){return JSON.parse(JSON.stringify(o));}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+
+  // ---------- auth ----------
+  function tryLogin(){
+    PIN=$('#pin').value.trim();
+    fetch('/api/save?pin='+encodeURIComponent(PIN)).then(function(r){
+      if(r.status===200){ sessionStorage.setItem('rr_pin',PIN); $('#gate').style.display='none'; $('#app').style.display='block'; load(); }
+      else { $('#pinErr').classList.add('show'); }
+    }).catch(function(){ $('#pinErr').textContent='Errore di connessione.'; $('#pinErr').classList.add('show'); });
+  }
+  $('#enter').onclick=tryLogin;
+  $('#pin').addEventListener('keydown',function(e){if(e.key==='Enter')tryLogin();});
+  var saved=sessionStorage.getItem('rr_pin'); if(saved){ PIN=saved; $('#gate').style.display='none'; $('#app').style.display='block'; load(); }
+
+  // ---------- load / save ----------
+  function normalize(d){
+    d=d||{};
+    d.settings=d.settings||{}; d.allergeni=(d.allergeni&&d.allergeni.length)?d.allergeni:(window.RUBINO_SEED?clone(RUBINO_SEED.allergeni):[]);
+    d.order=(d.order&&d.order.length)?d.order:(window.RUBINO_SEED?clone(RUBINO_SEED.order):[]);
+    d.standard=d.standard||{};
+    d.lavoro=d.lavoro||{primi:[],secondi:[],contorni:[],chef:[],formule:{}};
+    return d;
+  }
+  function load(){
+    fetch('/api/menu',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+      M=normalize(d);
+      var isEmpty=!M.standard||!Object.keys(M.standard).length;
+      $('#emptyBox').innerHTML = isEmpty && window.RUBINO_SEED
+        ? '<div class="note">Il menu è <b>vuoto</b>. Vuoi caricare il menu completo del Rubino Rosso già pronto? Potrai modificarlo come vuoi.<br><button class="btn gold sm" id="seedBtn" style="margin-top:8px">⬇ Carica menu iniziale Rubino Rosso</button></div>'
+        : '';
+      if($('#seedBtn')) $('#seedBtn').onclick=function(){ M=normalize(clone(RUBINO_SEED)); saveAll('Menu iniziale caricato ✓'); $('#emptyBox').innerHTML=''; renderAll(); };
+      renderAll();
+    }).catch(function(){ toast('Errore nel caricamento',1); });
+  }
+  function saveAll(okMsg){
+    return fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Pin':PIN},body:JSON.stringify(M)})
+      .then(function(r){ if(r.status===401){toast('PIN errato',1);return;} if(!r.ok){toast('Errore salvataggio',1);return;} toast(okMsg||'Salvato e online ✓'); })
+      .catch(function(){ toast('Connessione assente',1); });
+  }
+
+  function renderAll(){ fillCats(); renderList(); renderLav(); renderAlg(); renderSet(); }
+
+  // ---------- tabs ----------
+  $$('.tabs button').forEach(function(b){b.onclick=function(){
+    $$('.tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    $$('.view').forEach(function(v){v.classList.remove('on')});$('#v-'+b.dataset.t).classList.add('on');
+  }});
+
+  // ---------- STANDARD ----------
+  function fillCats(){
+    var sel=$('#cat'), cur=sel.value;
+    sel.innerHTML=M.order.map(function(c){return '<option>'+esc(c)+'</option>';}).join('');
+    if(cur&&M.order.indexOf(cur)>=0)sel.value=cur;
+    sel.onchange=function(){renderList();$('#editor').classList.remove('on');};
+  }
+  function curCat(){return $('#cat').value;}
+  function renderList(){
+    var cat=curCat(), items=(M.standard[cat]||[]), h=$('#list');h.innerHTML='';
+    if(!items.length){h.innerHTML='<div class="hint" style="padding:10px 2px">Nessun piatto in questa categoria. Usa "+ Aggiungi".</div>';}
+    items.forEach(function(d,i){
+      var algs=(d.alg||[]).map(function(a){return '<i>'+esc(a)+'</i>'}).join('');
+      var el=document.createElement('div');el.className='dish'+(d.disp===false?' off':'');
+      el.innerHTML='<div><div class="nm">'+esc(d.nome)+'</div>'+(d.ingr?'<div class="ig">'+esc(d.ingr)+'</div>':'')+(algs?'<div class="alg">'+algs+'</div>':'')+'</div>'+
+        '<div class="pr">'+(d.prezzo?'€'+esc(d.prezzo):'')+'</div><div class="acts"><button class="icbtn" data-ed="'+i+'">✏️</button><button class="icbtn" data-del="'+i+'">🗑</button></div>';
+      h.appendChild(el);
+    });
+    $$('[data-ed]').forEach(function(b){b.onclick=function(){openEditor(+b.dataset.ed)}});
+    $$('[data-del]').forEach(function(b){b.onclick=function(){ if(!confirm('Eliminare questo piatto?'))return; M.standard[curCat()].splice(+b.dataset.del,1); saveAll('Piatto eliminato'); renderList(); }});
+  }
+  function buildPicker(){
+    var p=$('#algpick');p.innerHTML='';
+    ALG.forEach(function(a){var d=document.createElement('div');d.className='p';d.dataset.n=a[0];
+      d.innerHTML='<div class="num">'+a[0]+'</div><span class="lb">'+a[1]+'</span>';
+      d.onclick=function(){var k=picked.indexOf(a[0]); if(k>=0){picked.splice(k,1);d.classList.remove('sel')}else{picked.push(a[0]);d.classList.add('sel')}};
+      p.appendChild(d);});
+  }
+  function syncPicker(){$$('#algpick .p').forEach(function(d){d.classList.toggle('sel',picked.indexOf(d.dataset.n)>=0)});}
+  function openEditor(i){
+    editIndex=i; var d=(i>=0)?M.standard[curCat()][i]:{nome:'',ingr:'',alg:[],prezzo:'',disp:true};
+    $('#edTitle').textContent=(i>=0)?'Modifica piatto':'Nuovo piatto';
+    $('#f-nome').value=d.nome||'';$('#f-ingr').value=d.ingr||'';$('#f-prezzo').value=d.prezzo||'';$('#f-disp').checked=d.disp!==false;
+    picked=(d.alg||[]).slice();syncPicker();
+    $('#editor').classList.add('on');$('#editor').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  $('#addDish').onclick=function(){openEditor(-1)};
+  $('#cancelDish').onclick=function(){$('#editor').classList.remove('on')};
+  $('#saveDish').onclick=function(){
+    var cat=curCat(); if(!M.standard[cat])M.standard[cat]=[];
+    var d={nome:($('#f-nome').value||'Senza nome').trim(),ingr:$('#f-ingr').value.trim(),alg:picked.slice(),prezzo:$('#f-prezzo').value.trim(),disp:$('#f-disp').checked};
+    if(editIndex>=0)M.standard[cat][editIndex]=d; else M.standard[cat].push(d);
+    $('#editor').classList.remove('on'); saveAll('Piatto salvato ✓'); renderList();
+  };
+
+  // ---------- PRANZO LAVORO ----------
+  function addLine(box,val,price,hasPrice){
+    var d=document.createElement('div');d.className='linerow';
+    d.innerHTML='<input class="nm" placeholder="nome piatto" value="'+esc(val||'')+'">'+(hasPrice?'<input class="pr" placeholder="€" value="'+esc(price||'')+'">':'')+'<button class="icbtn">🗑</button>';
+    d.querySelector('.icbtn').onclick=function(){d.remove()};
+    $('#'+box).appendChild(d);
+  }
+  function renderLav(){
+    var lv=M.lavoro||{};
+    var d=new Date(); var gg=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'][d.getDay()];
+    $('#todayLbl').textContent='📅 Oggi · '+gg+' '+d.getDate()+'/'+(d.getMonth()+1);
+    ['lp','ls','lc','lch'].forEach(function(b){$('#'+b).innerHTML='';});
+    (lv.primi||[]).forEach(function(x){addLine('lp',x.nome)});
+    (lv.secondi||[]).forEach(function(x){addLine('ls',x.nome)});
+    (lv.contorni||[]).forEach(function(x){addLine('lc',x.nome)});
+    (lv.chef||[]).forEach(function(x){addLine('lch',x.nome,x.prezzo,true)});
+    var f=lv.formule||{}; $('#fo-completo').value=f.completo||''; $('#fo-primo').value=f.primo||''; $('#fo-secondo').value=f.secondo||'';
+  }
+  $$('[data-add]').forEach(function(b){b.onclick=function(){addLine(b.dataset.add,'','',b.dataset.add==='lch')}});
+  $('#copyPrev').onclick=function(){renderLav();toast('Rimesso il menu salvato');};
+  function collectLines(box,hasPrice){
+    return $$('#'+box+' .linerow').map(function(r){
+      var nm=r.querySelector('.nm').value.trim(); if(!nm)return null;
+      return hasPrice?{nome:nm,prezzo:(r.querySelector('.pr')?r.querySelector('.pr').value.trim():'')}:{nome:nm};
+    }).filter(Boolean);
+  }
+  $('#saveLav').onclick=function(){
+    M.lavoro={ data:new Date().toISOString().slice(0,10),
+      primi:collectLines('lp',false), secondi:collectLines('ls',false), contorni:collectLines('lc',false), chef:collectLines('lch',true),
+      formule:{completo:$('#fo-completo').value.trim(),primo:$('#fo-primo').value.trim(),secondo:$('#fo-secondo').value.trim()} };
+    saveAll('Menu di oggi salvato ✓');
+  };
+
+  // ---------- ALLERGENI ----------
+  function renderAlg(){
+    var box=$('#algList');box.innerHTML='';
+    (M.allergeni||[]).forEach(function(a,i){
+      var r=document.createElement('div');r.className='linerow';
+      r.innerHTML='<div style="width:26px;height:26px;border-radius:50%;background:var(--ruby);color:#fff;font-weight:800;display:grid;place-items:center;font-size:12px;flex:none">'+esc(a.n)+'</div>'+
+        '<input class="nm" data-k="nome" data-i="'+i+'" value="'+esc(a.nome)+'" style="flex:none;width:130px"><input class="desc" data-k="desc" data-i="'+i+'" value="'+esc(a.desc||'')+'" style="flex:1" placeholder="descrizione">';
+      box.appendChild(r);
+    });
+  }
+  $('#saveAlg').onclick=function(){
+    $$('#algList .linerow input').forEach(function(inp){ var i=+inp.dataset.i,k=inp.dataset.k; if(M.allergeni[i])M.allergeni[i][k]=inp.value.trim(); });
+    saveAll('Allergeni salvati ✓');
+  };
+
+  // ---------- IMPOSTAZIONI ----------
+  function renderSet(){
+    var s=M.settings||{};
+    $('#st-nome').value=s.nome||'';$('#st-sotto').value=s.sottotitolo||'';$('#st-citta').value=s.citta||'';
+    $('#st-contatti').value=s.contatti||'';$('#st-da').value=s.pranzoDalle||'11:30';$('#st-al').value=s.pranzoAlle||'15:00';
+    $('#st-festivi').value=(s.festiviExtra||[]).join(', ');
+  }
+  $('#saveSet').onclick=function(){
+    M.settings=M.settings||{};
+    M.settings.nome=$('#st-nome').value.trim();M.settings.sottotitolo=$('#st-sotto').value.trim();M.settings.citta=$('#st-citta').value.trim();
+    M.settings.contatti=$('#st-contatti').value.trim();M.settings.pranzoDalle=$('#st-da').value.trim();M.settings.pranzoAlle=$('#st-al').value.trim();
+    M.settings.festiviExtra=$('#st-festivi').value.split(',').map(function(x){return x.trim();}).filter(Boolean);
+    saveAll('Impostazioni salvate ✓');
+  };
+
+  buildPicker();
+})();
+</script>
+</body>
+</html>

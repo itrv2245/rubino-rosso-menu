@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rubino Rosso — Menù</title>
+<meta name="theme-color" content="#7d1324">
+<link rel="icon" href="/assets/logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pinyon-script/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel/index.css">
+<style>
+:root{
+  --ruby:#9c1b2f;--ruby-d:#7d1324;--gold:#b08a46;--gold-d:#8a6c33;--gold-l:#d8b878;
+  --ink:#2a2320;--soft:#6b5e54;--line:#d8c9b2;--paper:#f5eddc;--paper-2:#efe4ce;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:"EB Garamond",Georgia,serif;font-size:18px;line-height:1.5;
+  background:radial-gradient(120% 90% at 50% -10%, #fbf5e8 0%, var(--paper) 45%, var(--paper-2) 100%) fixed;}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(176,138,70,.06) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, rgba(156,27,47,.05) 0 2px, transparent 3px),
+    repeating-linear-gradient(115deg, rgba(0,0,0,.012) 0 2px, transparent 2px 7px);}
+.page{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 20px 60px}
+
+.cover{text-align:center;padding:30px 0 10px}
+.cover img.logo{width:150px;height:150px;border-radius:50%;object-fit:cover;box-shadow:0 8px 26px rgba(124,19,36,.25);border:3px solid var(--gold-l)}
+.cover h1{font-family:"Pinyon Script",cursive;color:var(--ruby);font-size:64px;font-weight:400;margin:10px 0 0;line-height:.9}
+.cover .tag{font-family:"Cinzel",serif;font-size:12px;letter-spacing:.3em;color:var(--soft);margin-top:6px}
+
+.now{margin:20px auto 6px;max-width:580px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(180deg,#fffdf7,#f6ecd6);box-shadow:0 10px 26px rgba(124,19,36,.08);padding:14px 16px;text-align:center}
+.now .badge{display:inline-flex;align-items:center;gap:8px;font-family:"Cinzel",serif;font-size:12.5px;letter-spacing:.14em;
+  color:#fff;background:var(--ruby);padding:6px 14px;border-radius:999px}
+.now .badge.dot::before{content:"";width:8px;height:8px;border-radius:50%;background:#7ae0a0;box-shadow:0 0 0 3px rgba(122,224,160,.3)}
+.now .sub{color:var(--soft);font-size:15px;margin-top:8px}
+
+.chips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 2px;margin:12px -4px 0;
+  background:linear-gradient(180deg,var(--paper) 72%,rgba(245,237,220,0));-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.08em;text-decoration:none;color:var(--ruby);
+  border:1px solid var(--line);background:#fff;padding:8px 13px;border-radius:999px;white-space:nowrap}
+
+.sec{margin-top:28px;scroll-margin-top:60px}
+.sec-title{text-align:center;margin:0 0 12px}
+.sec-title h2{font-family:"Pinyon Script",cursive;color:var(--ruby);font-size:44px;font-weight:400;margin:0;line-height:1}
+.sec-title .rule{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin-top:2px}
+.sec-title .rule::before,.sec-title .rule::after{content:"";height:1px;width:66px;background:linear-gradient(90deg,transparent,var(--gold))}
+.sec-title .rule::after{background:linear-gradient(90deg,var(--gold),transparent)}
+
+.item{padding:11px 0;border-bottom:1px dotted #d9c9ad}
+.item:last-child{border-bottom:0}
+.item.off{opacity:.45}
+.row{display:flex;align-items:baseline;gap:8px}
+.name{font-family:"Cinzel",serif;font-size:15px;letter-spacing:.05em;color:var(--ink);text-transform:uppercase}
+.leader{flex:1;border-bottom:1px dotted #c9b793;transform:translateY(-4px)}
+.price{font-weight:700;color:var(--ruby);white-space:nowrap;font-size:17px}
+.alg{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
+.alg i{font-style:normal;font-size:10px;font-weight:700;color:var(--ruby-d);background:#f3e2c8;border:1px solid var(--gold-l);
+  min-width:16px;height:16px;line-height:14px;text-align:center;border-radius:50%;padding:0 2px}
+.ingr{color:var(--soft);font-style:italic;font-size:15.5px;margin-top:3px;padding-right:50px}
+.tagoff{font-size:11px;color:#b23b37;font-weight:700;margin-left:6px;font-family:"Cinzel",serif}
+
+.formule{display:grid;gap:12px;margin-top:14px}
+.formula{border:1.5px solid var(--gold);border-radius:14px;background:linear-gradient(180deg,#fffdf7,#f6ecd6);padding:14px 16px;text-align:center}
+.formula .ft{font-family:"Pinyon Script",cursive;color:var(--ruby);font-size:30px}
+.formula .fp{font-weight:700;color:var(--ruby);font-size:22px}
+.formula .fd{color:var(--soft);font-size:14px;margin-top:2px}
+
+.alg-legend{margin-top:34px;border-top:2px solid var(--gold);padding-top:18px}
+.alg-legend h2{font-family:"Pinyon Script",cursive;color:var(--ruby);font-size:38px;text-align:center;margin:0 0 12px}
+.alg-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+.alg-grid .a{display:flex;gap:9px;font-size:13.5px;line-height:1.3}
+.alg-grid .n{flex:none;width:20px;height:20px;border-radius:50%;background:var(--ruby);color:#fff;font-weight:700;font-size:11px;display:grid;place-items:center;margin-top:2px}
+.alg-grid b{color:var(--ruby-d)}.alg-grid small{color:var(--soft)}
+
+footer{margin-top:36px;text-align:center;color:var(--soft);font-size:14px;line-height:1.6}
+footer .c{font-family:"Cinzel",serif;letter-spacing:.14em;color:var(--ruby);font-size:12px;margin-bottom:6px}
+.state{text-align:center;color:var(--soft);padding:60px 20px;font-size:17px}
+@media(max-width:560px){.cover h1{font-size:52px}.alg-grid{grid-template-columns:1fr}body{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <div class="state" id="state">Caricamento del menù…</div>
+</div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+
+  // ---- festività italiane ----
+  function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),
+    g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
+    mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da);}
+  function isHoliday(dt, extra){
+    var y=dt.getFullYear(), md=(dt.getMonth()+1)+'-'+dt.getDate();
+    var fixed=['1-1','1-6','4-25','5-1','6-2','8-15','11-1','12-8','12-25','12-26'];
+    if(fixed.indexOf(md)>=0)return true;
+    var pa=easter(y),pl=new Date(pa);pl.setDate(pa.getDate()+1);
+    function same(a,b){return a.getMonth()==b.getMonth()&&a.getDate()==b.getDate();}
+    if(same(dt,pa)||same(dt,pl))return true;
+    // date extra (dd/mm) inserite dal gestore
+    if(extra&&extra.length){var dd=('0'+dt.getDate()).slice(-2)+'/'+('0'+(dt.getMonth()+1)).slice(-2);
+      for(var j=0;j<extra.length;j++){ if(String(extra[j]).replace(/\s/g,'').indexOf(dd)>=0) return true; }}
+    return false;
+  }
+  function hm(s){var p=String(s||'').split(':');return (parseInt(p[0],10)||0)*60+(parseInt(p[1],10)||0);}
+
+  function lunchActive(now, st){
+    var mins=now.getHours()*60+now.getMinutes();
+    var da=hm((st&&st.pranzoDalle)||'11:30'), al=hm((st&&st.pranzoAlle)||'15:00');
+    var feriale=now.getDay()>=1&&now.getDay()<=5&&!isHoliday(now,(st&&st.festiviExtra)||[]);
+    return feriale && mins>=da && mins<al;
+  }
+
+  function algBadges(arr){
+    if(!arr||!arr.length)return '';
+    return '<span class="alg">'+arr.map(function(a){return '<i>'+esc(a)+'</i>'}).join('')+'</span>';
+  }
+  function itemHTML(it){
+    var off=it.disp===false;
+    var price=it.prezzo?('<span class="price">'+(/€/.test(it.prezzo)?'':'€')+esc(it.prezzo).replace('€','')+'</span>'):'';
+    return '<div class="item'+(off?' off':'')+'">'+
+      '<div class="row"><span class="name">'+esc(it.nome)+algBadges(it.alg)+(off?'<span class="tagoff">ESAURITO</span>':'')+'</span>'+
+      (price?'<span class="leader"></span>'+price:'')+'</div>'+
+      (it.ingr?'<div class="ingr">'+esc(it.ingr)+'</div>':'')+'</div>';
+  }
+  function section(id,title,inner){
+    return '<section class="sec" id="'+id+'" data-chip="'+esc(title)+'">'+
+      '<div class="sec-title"><h2>'+esc(title)+'</h2><div class="rule"></div></div>'+inner+'</section>';
+  }
+
+  function render(data){
+    var st=data.settings||{};
+    var now=new Date();
+    var lunch=lunchActive(now,st);
+    var H=[];
+
+    H.push('<header class="cover">'+
+      '<img class="logo" src="/assets/logo.png" alt="'+esc(st.nome||'Rubino Rosso')+'">'+
+      '<h1>Menù</h1>'+
+      '<div class="tag">'+esc((st.sottotitolo?st.sottotitolo+' · ':'')+(st.citta||''))+'</div></header>');
+
+    // banner
+    var sub = lunch
+      ? 'È ora di pranzo in un giorno feriale: in cima trovi il <b>pranzo lavoro</b>, sotto il menù completo.'
+      : 'Menù completo alla carta. Il <b>pranzo lavoro</b> compare in automatico nei giorni feriali a pranzo.';
+    H.push('<div class="now"><span class="badge dot">'+(lunch?'PRANZO LAVORO':'MENÙ DEL GIORNO')+'</span><div class="sub">'+sub+'</div></div>');
+
+    var chips=[];
+    var body=[];
+
+    // ---- pranzo lavoro ----
+    var lv=data.lavoro||{};
+    if(lunch){
+      function lines(arr,withPrice){ return (arr||[]).filter(function(x){return x&&x.nome}).map(function(x){
+        return itemHTML({nome:x.nome,prezzo:withPrice?x.prezzo:'',alg:[]}); }).join(''); }
+      var inner='';
+      if((lv.primi||[]).length) inner+=section('l-primi','Primi del giorno',lines(lv.primi,false)), chips.push(['l-primi','Primi del giorno']);
+      if((lv.secondi||[]).length) inner+=section('l-secondi','Secondi del giorno',lines(lv.secondi,false)), chips.push(['l-secondi','Secondi del giorno']);
+      if((lv.contorni||[]).length) inner+=section('l-contorni','Contorni del giorno',lines(lv.contorni,false)), chips.push(['l-contorni','Contorni']);
+      if((lv.chef||[]).length) inner+=section('l-chef','Consigli dello chef',lines(lv.chef,true)), chips.push(['l-chef','Consigli chef']);
+      var f=lv.formule||{};
+      if(f.completo||f.primo||f.secondo){
+        var fo='<div class="formule">';
+        if(f.completo)fo+='<div class="formula"><div class="ft">Menù Completo</div><div class="fp">€ '+esc(f.completo)+'</div><div class="fd">Primo + Secondo + Contorno · Acqua o bibita o ¼ di vino</div></div>';
+        if(f.primo)fo+='<div class="formula"><div class="ft">Menù Primo</div><div class="fp">€ '+esc(f.primo)+'</div><div class="fd">Primo · Acqua o bibita o ¼ di vino</div></div>';
+        if(f.secondo)fo+='<div class="formula"><div class="ft">Menù Secondo</div><div class="fp">€ '+esc(f.secondo)+'</div><div class="fd">Secondo + Contorno · Acqua o bibita o ¼ di vino</div></div>';
+        fo+='</div>';
+        inner+=section('l-formule','Le formule',fo); chips.push(['l-formule','Formule']);
+      }
+      body.push(inner);
+    }
+
+    // ---- standard ----
+    var order=data.order||Object.keys(data.standard||{});
+    order.forEach(function(cat){
+      var items=(data.standard&&data.standard[cat])||[];
+      if(!items.length)return;
+      var inner=items.map(itemHTML).join('');
+      var id='s-'+cat.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+      body.push(section(id,cat,inner));
+      chips.push([id,cat]);
+    });
+
+    // ---- allergeni ----
+    var alg=data.allergeni||[];
+    if(alg.length){
+      var ag='<div class="alg-grid">'+alg.map(function(a){
+        return '<div class="a"><span class="n">'+esc(a.n)+'</span><div><b>'+esc(a.nome)+'</b> '+(a.desc?'<small>— '+esc(a.desc)+'</small>':'')+'</div></div>';
+      }).join('')+'</div>';
+      body.push('<section class="alg-legend" id="allergeni"><h2>Allergeni</h2>'+ag+'</section>');
+    }
+
+    // chips nav
+    var chipsHTML='<nav class="chips">'+chips.map(function(c){return '<a href="#'+c[0]+'">'+esc(c[1])+'</a>';}).join('')+'<a href="#allergeni">Allergeni</a></nav>';
+
+    H.push(chipsHTML);
+    H.push(body.join(''));
+
+    H.push('<footer><div class="c">'+esc((st.nome||'RUBINO ROSSO').toUpperCase())+' · RISTORANTE PIZZERIA</div>'+esc(st.contatti||'')+'</footer>');
+
+    document.getElementById('page').innerHTML=H.join('');
+    // smooth scroll
+    [].forEach.call(document.querySelectorAll('.chips a'),function(a){
+      a.addEventListener('click',function(e){var t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});
+    });
+  }
+
+  function empty(){
+    document.getElementById('page').innerHTML='<header class="cover"><img class="logo" src="/assets/logo.png" alt="Rubino Rosso"><h1>Menù</h1></header>'+
+      '<div class="state">Il menù non è ancora stato caricato.<br>Il gestore può inserirlo dal pannello.</div>';
+  }
+
+  fetch('/api/menu',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    if(!d||!d.standard||!Object.keys(d.standard).length){ empty(); return; }
+    render(d);
+  }).catch(function(){
+    document.getElementById('state').textContent='Impossibile caricare il menù. Riprova tra poco.';
+  });
+})();
+</script>
+</body>
+</html>
