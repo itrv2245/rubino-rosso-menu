@@ -325,7 +325,7 @@ footer .c{font-family:"Cinzel",serif;letter-spacing:.14em;color:var(--ruby);font
     H.push(chipsHTML);
     H.push(body.join(''));
 
-    H.push('<footer><div class="c">'+esc((st.nome||'RUBINO ROSSO').toUpperCase())+' · RISTORANTE PIZZERIA</div>'+esc(st.contatti||'')+'</footer>');
+    H.push('<footer><div class="c">'+esc((st.nome||'RUBINO ROSSO').toUpperCase())+' · RISTORANTE PIZZERIA</div>'+esc(st.contatti||'')+'<div style="opacity:.45;font-size:11px;margin-top:6px">v1.20</div></footer>');
 
     document.getElementById('page').innerHTML=H.join('');
     // smooth scroll
