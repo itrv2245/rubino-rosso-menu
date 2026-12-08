@@ -37,11 +37,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .now .badge.dot::before{content:"";width:8px;height:8px;border-radius:50%;background:#7ae0a0;box-shadow:0 0 0 3px rgba(122,224,160,.3)}
 .now .sub{color:var(--soft);font-size:15px;margin-top:8px}
 
-.chips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 2px;margin:12px -4px 0;
-  background:linear-gradient(180deg,var(--paper) 72%,rgba(245,237,220,0));-webkit-overflow-scrolling:touch}
-.chips::-webkit-scrollbar{display:none}
-.chips a{flex:none;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.08em;text-decoration:none;color:var(--ruby);
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px 0 2px;margin:10px 0 0}
+.chips a{font-family:"Cinzel",serif;font-size:11px;letter-spacing:.06em;text-decoration:none;color:var(--ruby);
   border:1px solid var(--line);background:#fff;padding:8px 13px;border-radius:999px;white-space:nowrap}
+.chips a:active{background:var(--ruby);color:#fff}
 
 .sec{margin-top:28px;scroll-margin-top:60px}
 .sec-title{text-align:center;margin:0 0 12px}
@@ -69,6 +68,67 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .formula .fp{font-weight:700;color:var(--ruby);font-size:22px}
 .formula .fd{color:var(--soft);font-size:14px;margin-top:2px}
 
+/* menù speciali */
+.sp-banner{margin:16px auto 0;max-width:600px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sp-banner a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:"Cinzel",serif;font-weight:700;
+  font-size:13px;letter-spacing:.04em;color:#fff;background:linear-gradient(120deg,#7d1324,#c0392f);border:1px solid var(--gold-l);
+  padding:11px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(124,19,36,.28)}
+.sp-banner a .em{font-size:18px}
+.special{margin-top:26px;border:2px solid var(--gold);border-radius:18px;overflow:hidden;background:#fffdf8;
+  box-shadow:0 10px 30px rgba(124,19,36,.12);scroll-margin-top:12px}
+.special .sp-head{background:linear-gradient(120deg,#7d1324,#9c1b2f);color:#fff;text-align:center;padding:16px 16px 14px}
+.special .sp-head .em{font-size:30px;line-height:1}
+.special .sp-head h2{font-family:"Pinyon Script",cursive;font-size:42px;font-weight:400;margin:2px 0 0;color:#ffe6bd;line-height:1}
+.special .sp-body{padding:14px 18px 18px}
+.special .sp-sec{margin-top:14px}
+.special .sp-sec h3{font-family:"Cinzel",serif;color:var(--ruby);font-size:13px;letter-spacing:.1em;text-align:center;margin:0 0 4px;text-transform:uppercase}
+.special .sp-sec .rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 8px;max-width:150px}
+.special .dish2{text-align:center;font-size:16px;padding:3px 0;color:var(--ink)}
+.special .sp-price{text-align:center;margin-top:16px}
+.special .sp-price .p{display:inline-block;background:var(--ruby);color:#fff;font-weight:800;font-size:22px;padding:8px 24px;border-radius:12px;border:2px solid var(--gold-l)}
+.special .sp-price .pb{display:block;color:var(--soft);font-size:14px;margin-top:8px;font-weight:700}
+.special .sp-note{text-align:center;font-style:italic;color:var(--soft);font-size:14px;margin-top:12px;line-height:1.4}
+@media(max-width:600px){.special .sp-head h2{font-size:36px}.special .dish2{font-size:15px}}
+/* temi selezionabili per occasione */
+.special--natale{border-color:#1b7a43}
+.special--natale .sp-head{background:
+  radial-gradient(circle at 15% 25%, rgba(255,255,255,.35) 0 2px, transparent 3px),
+  radial-gradient(circle at 80% 60%, rgba(255,255,255,.3) 0 2px, transparent 3px),
+  radial-gradient(circle at 45% 80%, rgba(255,255,255,.25) 0 2px, transparent 3px),
+  linear-gradient(120deg,#0b5d2e,#9c1b2f)}
+.special--natale .sp-head h2{color:#ffe6bd}
+.special--natale .sp-sec h3{color:#0b5d2e}
+.special--natale .sp-price .p{background:#9c1b2f;border-color:#e8c680}
+
+.special--capodanno{border-color:#caa94e}
+.special--capodanno .sp-head{background:
+  radial-gradient(circle at 20% 30%, rgba(244,213,141,.6) 0 1.5px, transparent 2.5px),
+  radial-gradient(circle at 75% 25%, rgba(244,213,141,.5) 0 1.5px, transparent 2.5px),
+  radial-gradient(circle at 60% 70%, rgba(244,213,141,.45) 0 1.5px, transparent 2.5px),
+  linear-gradient(125deg,#0e0e14,#2a2130 55%,#0e0e14)}
+.special--capodanno .sp-head h2{color:#f4d58d}
+.special--capodanno .sp-sec h3{color:#9a7d2e}
+.special--capodanno .sp-price .p{background:#141019;color:#f4d58d;border-color:#caa94e}
+
+.special--pasqua{border-color:#9fcf7a}
+.special--pasqua .sp-head{background:linear-gradient(120deg,#7bbf5a,#f2c94c 55%,#e7a7cf)}
+.special--pasqua .sp-head h2{color:#fffbe9;text-shadow:0 1px 3px rgba(90,60,20,.35)}
+.special--pasqua .sp-sec h3{color:#5a8f3a}
+.special--pasqua .sp-price .p{background:#6a9f45;border-color:#f0d58a}
+
+.special--valentino{border-color:#e39ab0}
+.special--valentino .sp-head{background:linear-gradient(120deg,#9c1b4f,#e05b7a)}
+.special--valentino .sp-head h2{color:#ffe1ea}
+.special--valentino .sp-sec h3{color:#b02457}
+.special--valentino .sp-price .p{background:#b02457;border-color:#f3c6d4}
+/* menù speciale come immagine (volantino caricato) */
+.special--img{padding:0;background:#fff}
+.sp-img{width:100%;display:block;cursor:zoom-in}
+.lightbox{position:fixed;inset:0;background:rgba(10,6,8,.93);display:none;z-index:60;align-items:center;justify-content:center;padding:14px}
+.lightbox.show{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lightbox .x{position:absolute;top:12px;right:18px;color:#fff;font-size:34px;line-height:1;cursor:pointer}
+
 .alg-legend{margin-top:34px;border-top:2px solid var(--gold);padding-top:18px}
 .alg-legend h2{font-family:"Pinyon Script",cursive;color:var(--ruby);font-size:38px;text-align:center;margin:0 0 12px}
 .alg-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
@@ -79,13 +139,46 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 footer{margin-top:36px;text-align:center;color:var(--soft);font-size:14px;line-height:1.6}
 footer .c{font-family:"Cinzel",serif;letter-spacing:.14em;color:var(--ruby);font-size:12px;margin-bottom:6px}
 .state{text-align:center;color:var(--soft);padding:60px 20px;font-size:17px}
-@media(max-width:560px){.cover h1{font-size:52px}.alg-grid{grid-template-columns:1fr}body{font-size:17px}}
+.totop{position:fixed;right:16px;bottom:18px;width:50px;height:50px;border-radius:50%;
+  background:var(--ruby);color:#fff;border:2px solid var(--gold-l);display:grid;place-items:center;
+  font-size:24px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;
+  transform:translateY(8px);z-index:30;box-shadow:0 6px 18px rgba(124,19,36,.4)}
+.totop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.totop:active{background:var(--ruby-d)}
+@media(max-width:600px){
+  .page{padding:0 15px 50px}
+  .cover{padding:20px 0 6px}
+  .cover img.logo{width:116px;height:116px}
+  .cover h1{font-size:46px}
+  .cover .tag{font-size:10.5px;letter-spacing:.18em}
+  .now{padding:12px 14px;margin-top:16px}
+  .now .badge{font-size:11.5px}
+  .now .sub{font-size:14px}
+  .chips{padding:12px 0 2px;gap:7px}
+  .chips a{font-size:10px;padding:7px 10px;letter-spacing:.04em}
+  .sec{margin-top:22px}
+  .sec-title h2{font-size:33px}
+  .item{padding:9px 0}
+  .name{font-size:13.5px;letter-spacing:.03em}
+  .price{font-size:16px}
+  .alg{gap:3px;margin-left:6px}
+  .alg i{min-width:15px;height:15px;line-height:13px;font-size:9.5px}
+  .ingr{font-size:14px;padding-right:0;margin-top:2px}
+  .formula .ft{font-size:26px}
+  .alg-legend h2{font-size:32px}
+  .alg-grid{grid-template-columns:1fr;gap:7px}
+  .alg-grid .a{font-size:13px}
+  footer{font-size:13px}
+  body{font-size:16px}
+}
 </style>
 </head>
 <body>
 <div class="page" id="page">
   <div class="state" id="state">Caricamento del menù…</div>
 </div>
+<button class="totop" id="totop" aria-label="Torna su in cima al menu">↑</button>
+<div class="lightbox" id="lightbox"><span class="x">×</span><img alt="Menù speciale"></div>
 
 <script>
 (function(){
@@ -133,6 +226,22 @@ footer .c{font-family:"Cinzel",serif;letter-spacing:.14em;color:var(--ruby);font
     return '<section class="sec" id="'+id+'" data-chip="'+esc(title)+'">'+
       '<div class="sec-title"><h2>'+esc(title)+'</h2><div class="rule"></div></div>'+inner+'</section>';
   }
+  function specialSection(s){
+    if(s.immagine){
+      return '<section class="special special--img special--'+esc(s.tema||'classico')+'" id="sp-'+esc(s.id)+'">'+
+        '<img class="sp-img" src="'+esc(s.immagine)+'" alt="'+esc(s.titolo||'Menù speciale')+'" data-zoom="1"></section>';
+    }
+    var secs=(s.sezioni||[]).map(function(sec){
+      var voci=(sec.voci||[]).filter(Boolean).map(function(v){return '<div class="dish2">'+esc(v)+'</div>';}).join('');
+      if(!voci)return '';
+      return '<div class="sp-sec"><h3>'+esc(sec.titolo)+'</h3><div class="rule"></div>'+voci+'</div>';
+    }).join('');
+    var price = s.prezzo ? '<div class="sp-price"><span class="p">€ '+esc(s.prezzo)+(s.prezzoBambini?'':' a persona')+'</span>'+
+      (s.prezzoBambini?'<span class="pb">Menù bambini € '+esc(s.prezzoBambini)+'</span>':'')+'</div>' : '';
+    var note = s.note ? '<div class="sp-note">'+esc(s.note)+'</div>' : '';
+    return '<section class="special special--'+esc(s.tema||'classico')+'" id="sp-'+esc(s.id)+'"><div class="sp-head"><div class="em">'+esc(s.emoji||'✨')+
+      '</div><h2>'+esc(s.titolo)+'</h2></div><div class="sp-body">'+secs+price+note+'</div></section>';
+  }
 
   function render(data){
     var st=data.settings||{};
@@ -150,6 +259,14 @@ footer .c{font-family:"Cinzel",serif;letter-spacing:.14em;color:var(--ruby);font
       ? 'È ora di pranzo in un giorno feriale: in cima trovi il <b>pranzo lavoro</b>, sotto il menù completo.'
       : 'Menù completo alla carta. Il <b>pranzo lavoro</b> compare in automatico nei giorni feriali a pranzo.';
     H.push('<div class="now"><span class="badge dot">'+(lunch?'PRANZO LAVORO':'MENÙ DEL GIORNO')+'</span><div class="sub">'+sub+'</div></div>');
+
+    // ---- banner menù speciali visibili ----
+    var speciali=(data.speciali||[]).filter(function(s){return s&&s.visibile;});
+    if(speciali.length){
+      H.push('<div class="sp-banner">'+speciali.map(function(s){
+        return '<a href="#sp-'+esc(s.id)+'"><span class="em">'+esc(s.emoji||'✨')+'</span> '+esc(s.titolo)+(s.prezzo?' · €'+esc(s.prezzo):'')+'</a>';
+      }).join('')+'</div>');
+    }
 
     var chips=[];
     var body=[];
@@ -196,6 +313,12 @@ footer .c{font-family:"Cinzel",serif;letter-spacing:.14em;color:var(--ruby);font
       body.push('<section class="alg-legend" id="allergeni"><h2>Allergeni</h2>'+ag+'</section>');
     }
 
+    // menù speciali: sezioni in cima + chip dedicate
+    if(speciali.length){
+      body.unshift(speciali.map(specialSection).join(''));
+      chips = speciali.map(function(s){return ['sp-'+s.id,(s.emoji||'✨')+' '+s.titolo];}).concat(chips);
+    }
+
     // chips nav
     var chipsHTML='<nav class="chips">'+chips.map(function(c){return '<a href="#'+c[0]+'">'+esc(c[1])+'</a>';}).join('')+'<a href="#allergeni">Allergeni</a></nav>';
 
@@ -222,6 +345,25 @@ footer .c{font-family:"Cinzel",serif;letter-spacing:.14em;color:var(--ruby);font
   }).catch(function(){
     document.getElementById('state').textContent='Impossibile caricare il menù. Riprova tra poco.';
   });
+
+  // lightbox per il volantino dei menù speciali (tocca per ingrandire)
+  var lb=document.getElementById('lightbox');
+  if(lb){
+    document.addEventListener('click',function(e){
+      var im=e.target.closest?e.target.closest('.sp-img[data-zoom]'):null;
+      if(im){ lb.querySelector('img').src=im.getAttribute('src'); lb.classList.add('show'); return; }
+      if(e.target===lb||e.target.classList.contains('x')){ lb.classList.remove('show'); lb.querySelector('img').src=''; }
+    });
+  }
+
+  // pulsante "torna su" (compare scorrendo in basso)
+  var totop=document.getElementById('totop');
+  if(totop){
+    totop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+    window.addEventListener('scroll',function(){
+      if(window.scrollY>500)totop.classList.add('show');else totop.classList.remove('show');
+    },{passive:true});
+  }
 })();
 </script>
 </body>

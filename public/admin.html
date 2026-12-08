@@ -80,6 +80,7 @@ textarea{min-height:56px;resize:vertical}
   <div class="tabs">
     <button class="on" data-t="std">🍽 Menù Standard</button>
     <button data-t="lav">📅 Pranzo Lavoro</button>
+    <button data-t="sp">✨ Speciali</button>
     <button data-t="alg">⚠️ Allergeni</button>
     <button data-t="set">⚙️ Impostazioni</button>
   </div>
@@ -121,6 +122,41 @@ textarea{min-height:56px;resize:vertical}
       <div class="linerow"><input class="nm" value="Menù Primo" disabled><input class="pr" id="fo-primo"></div>
       <div class="linerow"><input class="nm" value="Menù Secondo" disabled><input class="pr" id="fo-secondo"></div>
       <button class="btn primary block" style="margin-top:12px" id="saveLav">💾 Salva menu di oggi</button>
+    </div>
+  </div>
+
+  <!-- MENÙ SPECIALI -->
+  <div class="view" id="v-sp">
+    <div class="note">Menù per occasioni (Natale, Capodanno, Pasqua…). Restano <b>nascosti ai clienti</b> finché non li accendi con l'interruttore 🟢. Quando sono accesi compaiono in cima al menu con un pulsante dedicato.</div>
+    <div id="spList"></div>
+    <button class="btn gold sm" id="addSp">+ Aggiungi menù speciale</button>
+    <div class="editor" id="spEditor">
+      <h3 id="spEdTitle">Nuovo menù speciale</h3>
+      <div class="field row2">
+        <div style="width:70px"><label>Emoji</label><input id="sp-emoji" placeholder="🎄"></div>
+        <div style="flex:1;min-width:160px"><label>Titolo</label><input id="sp-titolo" placeholder="es. Menù di Natale"></div>
+      </div>
+      <div class="field"><label>Tema / sfondo</label>
+        <select id="sp-tema">
+          <option value="classico">Classico (rosso/oro)</option>
+          <option value="natale">🎄 Natale (verde/rosso)</option>
+          <option value="capodanno">🎆 Capodanno (nero/oro)</option>
+          <option value="pasqua">🌸 Pasqua (pastello)</option>
+          <option value="valentino">❤️ San Valentino (rosa)</option>
+        </select>
+      </div>
+      <div class="field row2">
+        <div class="euro" style="width:120px"><label>Prezzo</label><input id="sp-prezzo" inputmode="decimal" placeholder="50"></div>
+        <div class="euro" style="width:150px"><label>Prezzo bambini <span style="font-weight:400">(se c'è)</span></label><input id="sp-bambini" inputmode="decimal" placeholder="25"></div>
+      </div>
+      <div class="field"><label>Nota <span style="font-weight:400">(prenotazioni, info serata…)</span></label><textarea id="sp-note" placeholder="es. Per prenotazioni: 393 026 9548"></textarea></div>
+      <div class="field"><label>Immagine volantino <span style="font-weight:400">(facoltativa — se la carichi, il menu mostra direttamente questa grafica al posto del testo)</span></label>
+        <input type="file" id="sp-img" accept="image/*" style="padding:8px;font-size:14px">
+        <div id="sp-imgPrev"></div>
+      </div>
+      <div class="field"><label>Portate <span style="font-weight:400">(se NON carichi un'immagine)</span></label><div id="sp-sezioni"></div>
+        <button class="btn ghost sm" id="sp-addSez" type="button">+ Aggiungi portata (es. Antipasti)</button></div>
+      <div class="row2"><button class="btn primary" id="sp-save">Salva menù speciale</button><button class="btn ghost" id="sp-cancel">Annulla</button></div>
     </div>
   </div>
 
@@ -180,6 +216,7 @@ textarea{min-height:56px;resize:vertical}
     d.order=(d.order&&d.order.length)?d.order:(window.RUBINO_SEED?clone(RUBINO_SEED.order):[]);
     d.standard=d.standard||{};
     d.lavoro=d.lavoro||{primi:[],secondi:[],contorni:[],chef:[],formule:{}};
+    d.speciali=d.speciali||(window.RUBINO_SEED?clone(RUBINO_SEED.speciali):[]);
     return d;
   }
   function load(){
@@ -199,7 +236,7 @@ textarea{min-height:56px;resize:vertical}
       .catch(function(){ toast('Connessione assente',1); });
   }
 
-  function renderAll(){ fillCats(); renderList(); renderLav(); renderAlg(); renderSet(); }
+  function renderAll(){ fillCats(); renderList(); renderLav(); renderSpeciali(); renderAlg(); renderSet(); }
 
   // ---------- tabs ----------
   $$('.tabs button').forEach(function(b){b.onclick=function(){
@@ -313,6 +350,83 @@ textarea{min-height:56px;resize:vertical}
     M.settings.contatti=$('#st-contatti').value.trim();M.settings.pranzoDalle=$('#st-da').value.trim();M.settings.pranzoAlle=$('#st-al').value.trim();
     M.settings.festiviExtra=$('#st-festivi').value.split(',').map(function(x){return x.trim();}).filter(Boolean);
     saveAll('Impostazioni salvate ✓');
+  };
+
+  // ---------- MENÙ SPECIALI ----------
+  var spEditIndex=-1, spImg='';
+  function renderImgPrev(){
+    var box=$('#sp-imgPrev');
+    box.innerHTML = spImg ? '<img src="'+spImg+'" style="max-width:150px;border-radius:10px;margin-top:8px;display:block;border:1px solid var(--line)"><button class="btn bad sm" id="sp-imgDel" type="button" style="margin-top:6px">Rimuovi immagine</button>' : '';
+    if($('#sp-imgDel'))$('#sp-imgDel').onclick=function(){spImg='';var fi=$('#sp-img');if(fi)fi.value='';renderImgPrev();};
+  }
+  function compressImage(file,cb){
+    var img=new Image();
+    img.onload=function(){
+      var max=1080,w=img.width,h=img.height;
+      if(w>max){h=Math.round(h*max/w);w=max;}
+      var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+      cv.getContext('2d').drawImage(img,0,0,w,h);
+      try{cb(cv.toDataURL('image/jpeg',0.82));}catch(e){cb('');}
+      URL.revokeObjectURL(img.src);
+    };
+    img.onerror=function(){cb('');};
+    img.src=URL.createObjectURL(file);
+  }
+  function renderSpeciali(){
+    var box=$('#spList'); box.innerHTML='';
+    var arr=M.speciali||[];
+    if(!arr.length){ box.innerHTML='<div class="hint" style="padding:8px 2px">Nessun menù speciale. Usa "+ Aggiungi menù speciale".</div>'; }
+    arr.forEach(function(s,i){
+      var el=document.createElement('div'); el.className='dish';
+      el.innerHTML='<div><div class="nm">'+esc(s.emoji||'✨')+' '+esc(s.titolo||'')+'</div>'+
+        '<div class="ig">'+(s.visibile?'🟢 Visibile ai clienti':'⚪ Nascosto')+(s.prezzo?' · €'+esc(s.prezzo):'')+'</div></div>'+
+        '<div class="acts"><button class="icbtn" data-tg="'+i+'">'+(s.visibile?'Spegni':'Accendi')+'</button>'+
+        '<button class="icbtn" data-spe="'+i+'">✏️</button><button class="icbtn" data-spd="'+i+'">🗑</button></div>';
+      box.appendChild(el);
+    });
+    $$('[data-tg]').forEach(function(b){b.onclick=function(){var i=+b.dataset.tg;M.speciali[i].visibile=!M.speciali[i].visibile;saveAll(M.speciali[i].visibile?'Menù acceso ✓':'Menù spento');renderSpeciali();}});
+    $$('[data-spe]').forEach(function(b){b.onclick=function(){openSp(+b.dataset.spe)}});
+    $$('[data-spd]').forEach(function(b){b.onclick=function(){if(!confirm('Eliminare questo menù speciale?'))return;M.speciali.splice(+b.dataset.spd,1);saveAll('Eliminato');renderSpeciali();}});
+  }
+  function addSezRow(titolo,voci){
+    var d=document.createElement('div'); d.className='card'; d.style.padding='10px'; d.style.margin='8px 0';
+    d.innerHTML='<div class="row2" style="margin-bottom:6px"><input class="sezt" placeholder="Nome portata (es. Antipasti)" value="'+esc(titolo||'')+'" style="flex:1"><button class="icbtn sezdel" type="button">🗑</button></div>'+
+      '<textarea class="sezv" placeholder="Un piatto per riga">'+esc((voci||[]).join('\n'))+'</textarea>';
+    d.querySelector('.sezdel').onclick=function(){d.remove()};
+    $('#sp-sezioni').appendChild(d);
+  }
+  function openSp(i){
+    spEditIndex=i;
+    var s=(i>=0)?M.speciali[i]:{emoji:'',titolo:'',prezzo:'',prezzoBambini:'',note:'',sezioni:[]};
+    $('#spEdTitle').textContent=(i>=0)?'Modifica menù speciale':'Nuovo menù speciale';
+    $('#sp-emoji').value=s.emoji||'';$('#sp-titolo').value=s.titolo||'';$('#sp-prezzo').value=s.prezzo||'';
+    $('#sp-bambini').value=s.prezzoBambini||'';$('#sp-note').value=s.note||'';$('#sp-tema').value=s.tema||'classico';
+    spImg=s.immagine||''; var fi=$('#sp-img'); if(fi)fi.value=''; renderImgPrev();
+    $('#sp-sezioni').innerHTML='';
+    (s.sezioni&&s.sezioni.length?s.sezioni:[{titolo:'',voci:[]}]).forEach(function(sec){addSezRow(sec.titolo,sec.voci);});
+    $('#spEditor').classList.add('on');$('#spEditor').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  $('#addSp').onclick=function(){openSp(-1)};
+  $('#sp-addSez').onclick=function(){addSezRow('',[])};
+  $('#sp-img').addEventListener('change',function(){
+    var f=this.files&&this.files[0]; if(!f)return;
+    if(f.size>10*1024*1024){toast('Immagine troppo grande',1);this.value='';return;}
+    compressImage(f,function(d){ if(!d){toast('Immagine non valida',1);return;} spImg=d; renderImgPrev(); toast('Immagine caricata'); });
+  });
+  $('#sp-cancel').onclick=function(){$('#spEditor').classList.remove('on')};
+  $('#sp-save').onclick=function(){
+    var sezioni=$$('#sp-sezioni .card').map(function(c){
+      var t=c.querySelector('.sezt').value.trim();
+      var voci=c.querySelector('.sezv').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
+      if(!t&&!voci.length)return null;
+      return {titolo:t,voci:voci};
+    }).filter(Boolean);
+    var s={ id:(spEditIndex>=0?M.speciali[spEditIndex].id:('sp'+Date.now())),
+      emoji:$('#sp-emoji').value.trim()||'✨', titolo:$('#sp-titolo').value.trim()||'Menù speciale', tema:$('#sp-tema').value, immagine:spImg,
+      prezzo:$('#sp-prezzo').value.trim(), prezzoBambini:$('#sp-bambini').value.trim(), note:$('#sp-note').value.trim(),
+      sezioni:sezioni, visibile:(spEditIndex>=0?M.speciali[spEditIndex].visibile:false) };
+    if(spEditIndex>=0)M.speciali[spEditIndex]=s; else { M.speciali=M.speciali||[]; M.speciali.push(s); }
+    $('#spEditor').classList.remove('on'); saveAll('Menù speciale salvato ✓'); renderSpeciali();
   };
 
   buildPicker();

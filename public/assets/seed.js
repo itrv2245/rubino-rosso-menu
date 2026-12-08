@@ -168,6 +168,54 @@ window.RUBINO_SEED = {
       { nome: "Amaro", ingr: "", alg: [], prezzo: "4", disp: true }
     ]
   },
+  speciali: [
+    {
+      id: "natale", titolo: "Menù di Natale", emoji: "🎄", tema: "natale", prezzo: "50", prezzoBambini: "25", visibile: false,
+      sezioni: [
+        { titolo: "Antipasti", voci: [
+          "Involtini di bresaola ripieni di caprino",
+          "Insalata di gamberetti, piovra con ciuffetti di finocchietti al profumo di timo",
+          "Crudo di Parma con formaggio stagionato e miele",
+          "Polpetta di ricciola accompagnata con crema di broccoli"
+        ]},
+        { titolo: "Primi", voci: [
+          "Paccheri con crema di gamberoni, pomodorini semisecchi e stracciatella di burrata",
+          "Risotto con asparagi, speck e crema di pistacchio"
+        ]},
+        { titolo: "Secondi", voci: [
+          "Capretto al forno",
+          "Sorbetto al limone",
+          "Involtini di spada ripieni accompagnati con crema di patate e zafferano"
+        ]},
+        { titolo: "Dolci", voci: [ "Panettone o Pandoro con crema di mascarpone" ]},
+        { titolo: "Bevande", voci: [ "Acqua, una bottiglia di vino marca Rubino Rosso ogni due persone e caffè" ]}
+      ],
+      note: "Per prenotazioni: 393 026 9548"
+    },
+    {
+      id: "capodanno", titolo: "Menù di Capodanno", emoji: "🎆", tema: "capodanno", prezzo: "75", prezzoBambini: "", visibile: false,
+      sezioni: [
+        { titolo: "Antipasti", voci: [
+          "Salmone marinato con puntine di asparagi e melagrana",
+          "Capesante gratinate",
+          "Culatello con formaggio stagionato e marmellata",
+          "Polpette di pollo con crema di melanzane",
+          "Insalata di gamberetti con carciofi freschi e scaglie di grana"
+        ]},
+        { titolo: "Primi", voci: [
+          "Scialatelli all'aragosta",
+          "Risotto con caciocavallo, porcini freschi e bacon croccante"
+        ]},
+        { titolo: "Secondi", voci: [
+          "Rotolo di spigola su letto di crema di piselli",
+          "Tagliata di Angus con scaglie di pecorino accompagnata con tortino di patate e zola"
+        ]},
+        { titolo: "Dolci", voci: [ "Torta fatta in casa Rubino Rosso" ]},
+        { titolo: "Bevande", voci: [ "Bottiglia di vino bianco o rosso marca Rubino Rosso, ogni 2 persone", "Acqua" ]}
+      ],
+      note: "Musica dal vivo, fuochi d'artificio e tanto divertimento. Dopo la mezzanotte spumante e caffè con cotechino e zampone. Prenotazioni: 393 026 95 48"
+    }
+  ],
   lavoro: {
     data: "",
     primi: [{ nome: "Penne mare e monti" }, { nome: "Sedanini ricotta e pomodoro" }, { nome: "Pasta ai ceci" }],
