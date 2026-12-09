@@ -30,8 +30,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 
 .cover{text-align:center;padding:30px 0 10px}
 .cover img.logo{width:150px;height:150px;border-radius:50%;object-fit:cover;box-shadow:0 8px 26px rgba(124,19,36,.25);border:3px solid var(--gold-l)}
-.cover h1{font-family:"Pinyon Script",cursive;color:var(--ruby);font-size:64px;font-weight:400;margin:10px 0 0;line-height:.9}
-.cover .tag{font-family:"Cinzel",serif;font-size:12px;letter-spacing:.3em;color:var(--soft);margin-top:6px}
+.cover h1{font-family:"Pinyon Script",cursive;color:var(--ruby);font-size:clamp(46px,13.5vw,78px);font-weight:400;margin:12px 0 0;line-height:1;padding:0 10px}
+.cover .tag{font-family:"Cinzel",serif;font-size:12px;letter-spacing:.28em;color:var(--soft);margin-top:8px;text-transform:uppercase}
+.cover .kick{font-family:"Cinzel",serif;font-size:13px;letter-spacing:.42em;color:var(--ruby);opacity:.85;text-transform:uppercase;margin-top:12px}
+@media(max-width:600px){.cover .tag{letter-spacing:.16em;font-size:11px}}
 
 .now{margin:20px auto 6px;max-width:580px;border:1px solid var(--line);border-radius:14px;
   background:linear-gradient(180deg,#fffdf7,#f6ecd6);box-shadow:0 10px 26px rgba(124,19,36,.08);padding:14px 16px;text-align:center}
@@ -51,6 +53,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .sec-title .rule{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin-top:2px}
 .sec-title .rule::before,.sec-title .rule::after{content:"";height:1px;width:66px;background:linear-gradient(90deg,transparent,var(--gold))}
 .sec-title .rule::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.house-sep{text-align:center;margin:18px 0 22px;display:flex;align-items:center;justify-content:center;gap:16px}
+.house-sep::before,.house-sep::after{content:"";height:2px;flex:1;max-width:90px;background:linear-gradient(90deg,transparent,var(--gold))}
+.house-sep::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.house-sep span{font-family:"Cinzel",serif;font-weight:700;text-transform:uppercase;letter-spacing:.22em;font-size:16px;color:var(--ruby);white-space:nowrap}
+@media(max-width:600px){.house-sep span{font-size:13px;letter-spacing:.14em}.house-sep::before,.house-sep::after{max-width:54px}}
 
 .item{padding:11px 0;border-bottom:1px dotted #d9c9ad}
 .item:last-child{border-bottom:0}
@@ -261,8 +268,9 @@ footer .f-cop{font-size:12px}
 
     H.push('<header class="cover">'+
       '<img class="logo" src="/assets/logo.png" alt="'+esc(st.nome||'Rubino Rosso')+'">'+
-      '<h1>Menù</h1>'+
-      '<div class="tag">'+esc((st.sottotitolo?st.sottotitolo+' · ':'')+(st.citta||''))+'</div></header>');
+      '<h1>'+esc(st.nome||'Rubino Rosso')+'</h1>'+
+      '<div class="tag">'+esc((st.sottotitolo?st.sottotitolo+' · ':'')+(st.citta||''))+'</div>'+
+      '<div class="kick">Menù</div></header>');
 
     // banner — mostrato SOLO quando il pranzo lavoro è effettivamente attivo (orario di pranzo nei feriali e con piatti caricati)
     if(lunchOn){
@@ -279,6 +287,9 @@ footer .f-cop{font-size:12px}
 
     var chips=[];
     var body=[];
+
+    // ---- intestazione fissa del menù standard del locale ----
+    body.push('<div class="house-sep"><span>Menù della Casa</span></div>');
 
     // ---- pranzo lavoro (menù del giorno) — solo quando attivo ----
     if(lunchOn){
@@ -321,10 +332,9 @@ footer .f-cop{font-size:12px}
       body.push('<section class="alg-legend" id="allergeni"><h2>Allergeni</h2>'+ag+'</section>');
     }
 
-    // menù speciali: sezioni in cima + chip dedicate
+    // menù speciali: sezioni in cima (le chip NON vengono aggiunte: i menù speciali sono già in evidenza nei pulsanti rossi in alto)
     if(speciali.length){
       body.unshift(speciali.map(specialSection).join(''));
-      chips = speciali.map(function(s){return ['sp-'+s.id,(s.emoji||'✨')+' '+s.titolo];}).concat(chips);
     }
 
     // chips nav
