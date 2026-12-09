@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel/700.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lora/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lora/700.css">
 <style>
 :root{
   --ruby:#9c1b2f;--ruby-d:#7d1324;--gold:#b08a46;--gold-d:#8a6c33;--gold-l:#d8b878;
@@ -55,7 +56,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .item:last-child{border-bottom:0}
 .item.off{opacity:.45}
 .row{display:flex;align-items:baseline;gap:8px}
-.name{font-family:"Cinzel",serif;font-weight:800;font-size:15px;letter-spacing:.03em;color:#1f1a17;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
+.name{font-family:"Lora","EB Garamond",Georgia,serif;font-weight:700;font-size:16.5px;letter-spacing:0;color:#1f1a17;text-transform:none;min-width:0;overflow-wrap:anywhere}
 .leader{flex:1;border-bottom:1px dotted #c9b793;transform:translateY(-4px)}
 .price{font-weight:700;color:var(--ruby);white-space:nowrap;font-size:17px}
 .alg{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
@@ -165,7 +166,7 @@ footer .f-cop{font-size:12px}
   .sec{margin-top:22px}
   .sec-title h2{font-size:33px}
   .item{padding:9px 0}
-  .name{font-size:13.5px;letter-spacing:.02em}
+  .name{font-size:15.5px;letter-spacing:0}
   .price{font-size:16px}
   .alg{gap:3px;margin-left:6px}
   .alg i{min-width:15px;height:15px;line-height:13px;font-size:9.5px}
@@ -253,6 +254,9 @@ footer .f-cop{font-size:12px}
     var st=data.settings||{};
     var now=new Date();
     var lunch=lunchActive(now,st);
+    var lv=data.lavoro||{};
+    var lvHasContent=!!((lv.primi&&lv.primi.length)||(lv.secondi&&lv.secondi.length)||(lv.contorni&&lv.contorni.length)||(lv.chef&&lv.chef.length)||(lv.formule&&(lv.formule.completo||lv.formule.primo||lv.formule.secondo)));
+    var lunchOn=lunch&&lvHasContent;
     var H=[];
 
     H.push('<header class="cover">'+
@@ -260,11 +264,10 @@ footer .f-cop{font-size:12px}
       '<h1>Menù</h1>'+
       '<div class="tag">'+esc((st.sottotitolo?st.sottotitolo+' · ':'')+(st.citta||''))+'</div></header>');
 
-    // banner
-    var sub = lunch
-      ? 'È ora di pranzo in un giorno feriale: in cima trovi il <b>pranzo lavoro</b>, sotto il menù completo.'
-      : 'Menù completo alla carta. Il <b>pranzo lavoro</b> compare in automatico nei giorni feriali a pranzo.';
-    H.push('<div class="now"><span class="badge dot">'+(lunch?'PRANZO LAVORO':'MENÙ DEL GIORNO')+'</span><div class="sub">'+sub+'</div></div>');
+    // banner — mostrato SOLO quando il pranzo lavoro è effettivamente attivo (orario di pranzo nei feriali e con piatti caricati)
+    if(lunchOn){
+      H.push('<div class="now"><span class="badge dot">MENÙ DEL GIORNO</span><div class="sub">Ora è disponibile il <b>pranzo lavoro</b>: in cima trovi il menù del giorno, sotto il menù completo alla carta.</div></div>');
+    }
 
     // ---- banner menù speciali visibili ----
     var speciali=(data.speciali||[]).filter(function(s){return s&&s.visibile;});
@@ -277,9 +280,8 @@ footer .f-cop{font-size:12px}
     var chips=[];
     var body=[];
 
-    // ---- pranzo lavoro ----
-    var lv=data.lavoro||{};
-    if(lunch){
+    // ---- pranzo lavoro (menù del giorno) — solo quando attivo ----
+    if(lunchOn){
       function lines(arr,withPrice){ return (arr||[]).filter(function(x){return x&&x.nome}).map(function(x){
         return itemHTML({nome:x.nome,prezzo:withPrice?x.prezzo:'',alg:[]}); }).join(''); }
       var inner='';
