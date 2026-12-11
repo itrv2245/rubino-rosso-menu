@@ -59,13 +59,14 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .house-sep span{font-family:"Cinzel",serif;font-weight:700;text-transform:uppercase;letter-spacing:.22em;font-size:16px;color:var(--ruby);white-space:nowrap}
 @media(max-width:600px){.house-sep span{font-size:13px;letter-spacing:.14em}.house-sep::before,.house-sep::after{max-width:54px}}
 /* bottoni di salto: Menù del giorno / alla carta / speciali */
-.menu-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 6px}
-.menu-nav a{font-family:"Cinzel",serif;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:13px 20px;border-radius:999px;transition:transform .1s}
-.menu-nav a:active{transform:scale(.97)}
-.menu-nav .nav-day{background:var(--ruby);color:#fff;box-shadow:0 6px 16px rgba(123,20,40,.25)}
-.menu-nav .nav-carta{background:#fff;color:var(--ruby);border:1.5px solid var(--ruby)}
-.menu-nav .nav-sp{background:linear-gradient(120deg,#c9a24a,#a9801f);color:#fff;box-shadow:0 6px 16px rgba(169,128,31,.25)}
-@media(max-width:600px){.menu-nav{gap:8px;margin:16px 0 4px}.menu-nav a{font-size:12px;padding:11px 15px}}
+.menu-nav{display:flex;flex-direction:column;gap:10px;margin:22px 0 6px}
+.mn-row{display:flex;flex-wrap:wrap;gap:10px}
+.mn-row a{flex:1 1 150px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;font-family:"Cinzel",serif;font-weight:700;font-size:13px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;padding:10px 14px;border-radius:14px;line-height:1.2;transition:transform .1s}
+.mn-row a:active{transform:scale(.97)}
+.mn-row .nav-day{background:var(--ruby);color:#fff;box-shadow:0 6px 16px rgba(123,20,40,.25)}
+.mn-row .nav-carta{background:#fff;color:var(--ruby);border:1.5px solid var(--ruby)}
+.mn-row .nav-sp{background:linear-gradient(120deg,#c9a24a,#a9801f);color:#fff;box-shadow:0 6px 16px rgba(169,128,31,.22)}
+@media(max-width:600px){.menu-nav{margin:16px 0 4px}.mn-row{gap:8px}.mn-row a{flex-basis:140px;font-size:12px;letter-spacing:.02em;min-height:46px;padding:9px 11px}}
 /* blocco MENÙ DEL GIORNO con sfondo distinto */
 .day-menu{background:linear-gradient(180deg,#f8efdd,#f3e6cf);border:1px solid #e6d2a9;border-radius:20px;padding:6px 18px 22px;margin:22px 0 28px;box-shadow:0 12px 34px rgba(150,115,45,.12)}
 .day-head{text-align:center;padding:20px 0 4px}
@@ -287,18 +288,23 @@ footer .f-cop{font-size:12px}
       '<div class="tag">'+esc((st.sottotitolo?st.sottotitolo+' · ':'')+(st.citta||''))+'</div>'+
       '<div class="kick">Menù</div></header>');
 
-    // ---- menù speciali visibili ----
+    // ---- menù speciali visibili (ordine come dall'admin: es. Natale, poi Capodanno) ----
     var speciali=(data.speciali||[]).filter(function(s){return s&&s.visibile;});
 
-    // ---- barra bottoni di salto: Menù del giorno / alla carta / speciali ----
-    var navBtns=[];
-    if(lunchOn) navBtns.push('<a href="#sec-giorno" class="nav-day">🍝 Menù del giorno</a>');
-    navBtns.push('<a href="#sec-carta" class="nav-carta">📖 Menù completo alla carta</a>');
-    speciali.forEach(function(s){
-      navBtns.push('<a href="#sp-'+esc(s.id)+'" class="nav-sp">'+esc(s.emoji||'✨')+' '+esc(s.titolo)+'</a>');
+    // ---- bottoni di salto: Menù del giorno → Menù completo alla carta → speciali ----
+    var mainBtns=[];
+    if(lunchOn) mainBtns.push('<a href="#sec-giorno" class="nav-day">🍝 Menù del giorno</a>');
+    mainBtns.push('<a href="#sec-carta" class="nav-carta">📖 Menù completo alla carta</a>');
+    var spBtns=speciali.map(function(s){
+      return '<a href="#sp-'+esc(s.id)+'" class="nav-sp">'+esc(s.emoji||'✨')+' '+esc(s.titolo)+'</a>';
     });
     if(lunchOn || speciali.length){
-      H.push('<nav class="menu-nav">'+navBtns.join('')+'</nav>');
+      // 2+ speciali: voci principali su una riga, speciali sulla riga sotto (niente bottone spaiato).
+      // 0-1 speciale: tutto su un'unica riga, in linea con gli altri.
+      var navInner = (speciali.length>=2)
+        ? '<div class="mn-row">'+mainBtns.join('')+'</div><div class="mn-row mn-sp">'+spBtns.join('')+'</div>'
+        : '<div class="mn-row">'+mainBtns.concat(spBtns).join('')+'</div>';
+      H.push('<nav class="menu-nav">'+navInner+'</nav>');
     }
 
     var chips=[]; // solo categorie del menù alla carta
@@ -309,9 +315,9 @@ footer .f-cop{font-size:12px}
       function lines(arr,withPrice){ return (arr||[]).filter(function(x){return x&&x.nome}).map(function(x){
         return itemHTML({nome:x.nome,prezzo:withPrice?x.prezzo:'',alg:[]}); }).join(''); }
       var dg='';
-      if((lv.primi||[]).length) dg+=section('l-primi','Primi del giorno',lines(lv.primi,false));
-      if((lv.secondi||[]).length) dg+=section('l-secondi','Secondi del giorno',lines(lv.secondi,false));
-      if((lv.contorni||[]).length) dg+=section('l-contorni','Contorni del giorno',lines(lv.contorni,false));
+      if((lv.primi||[]).length) dg+=section('l-primi','Primi del giorno',lines(lv.primi,true));
+      if((lv.secondi||[]).length) dg+=section('l-secondi','Secondi del giorno',lines(lv.secondi,true));
+      if((lv.contorni||[]).length) dg+=section('l-contorni','Contorni del giorno',lines(lv.contorni,true));
       if((lv.chef||[]).length) dg+=section('l-chef','Consigli dello chef',lines(lv.chef,true));
       var f=lv.formule||{};
       if(f.completo||f.primo||f.secondo){
