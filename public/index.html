@@ -58,6 +58,21 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .house-sep::after{background:linear-gradient(90deg,var(--gold),transparent)}
 .house-sep span{font-family:"Cinzel",serif;font-weight:700;text-transform:uppercase;letter-spacing:.22em;font-size:16px;color:var(--ruby);white-space:nowrap}
 @media(max-width:600px){.house-sep span{font-size:13px;letter-spacing:.14em}.house-sep::before,.house-sep::after{max-width:54px}}
+/* bottoni di salto: Menù del giorno / alla carta / speciali */
+.menu-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 6px}
+.menu-nav a{font-family:"Cinzel",serif;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:13px 20px;border-radius:999px;transition:transform .1s}
+.menu-nav a:active{transform:scale(.97)}
+.menu-nav .nav-day{background:var(--ruby);color:#fff;box-shadow:0 6px 16px rgba(123,20,40,.25)}
+.menu-nav .nav-carta{background:#fff;color:var(--ruby);border:1.5px solid var(--ruby)}
+.menu-nav .nav-sp{background:linear-gradient(120deg,#c9a24a,#a9801f);color:#fff;box-shadow:0 6px 16px rgba(169,128,31,.25)}
+@media(max-width:600px){.menu-nav{gap:8px;margin:16px 0 4px}.menu-nav a{font-size:12px;padding:11px 15px}}
+/* blocco MENÙ DEL GIORNO con sfondo distinto */
+.day-menu{background:linear-gradient(180deg,#f8efdd,#f3e6cf);border:1px solid #e6d2a9;border-radius:20px;padding:6px 18px 22px;margin:22px 0 28px;box-shadow:0 12px 34px rgba(150,115,45,.12)}
+.day-head{text-align:center;padding:20px 0 4px}
+.day-head .t{font-family:"Pinyon Script",cursive;color:var(--ruby);font-size:clamp(36px,11vw,56px);line-height:1}
+.day-head .s{font-family:"Cinzel",serif;text-transform:uppercase;letter-spacing:.2em;font-size:11px;color:#9a7b3c;margin-top:8px}
+.carta{margin-top:10px}
+@media(max-width:600px){.day-menu{padding:4px 12px 16px;margin:16px 0 22px;border-radius:16px}.day-head{padding:14px 0 2px}}
 
 .item{padding:11px 0;border-bottom:1px dotted #d9c9ad}
 .item:last-child{border-bottom:0}
@@ -272,34 +287,32 @@ footer .f-cop{font-size:12px}
       '<div class="tag">'+esc((st.sottotitolo?st.sottotitolo+' · ':'')+(st.citta||''))+'</div>'+
       '<div class="kick">Menù</div></header>');
 
-    // banner — mostrato SOLO quando il pranzo lavoro è effettivamente attivo (orario di pranzo nei feriali e con piatti caricati)
-    if(lunchOn){
-      H.push('<div class="now"><span class="badge dot">MENÙ DEL GIORNO</span><div class="sub">Ora è disponibile il <b>pranzo lavoro</b>: in cima trovi il menù del giorno, sotto il menù completo alla carta.</div></div>');
-    }
-
-    // ---- banner menù speciali visibili ----
+    // ---- menù speciali visibili ----
     var speciali=(data.speciali||[]).filter(function(s){return s&&s.visibile;});
-    if(speciali.length){
-      H.push('<div class="sp-banner">'+speciali.map(function(s){
-        return '<a href="#sp-'+esc(s.id)+'"><span class="em">'+esc(s.emoji||'✨')+'</span> '+esc(s.titolo)+(s.prezzo?' · €'+esc(s.prezzo):'')+'</a>';
-      }).join('')+'</div>');
+
+    // ---- barra bottoni di salto: Menù del giorno / alla carta / speciali ----
+    var navBtns=[];
+    if(lunchOn) navBtns.push('<a href="#sec-giorno" class="nav-day">🍝 Menù del giorno</a>');
+    navBtns.push('<a href="#sec-carta" class="nav-carta">📖 Menù completo alla carta</a>');
+    speciali.forEach(function(s){
+      navBtns.push('<a href="#sp-'+esc(s.id)+'" class="nav-sp">'+esc(s.emoji||'✨')+' '+esc(s.titolo)+'</a>');
+    });
+    if(lunchOn || speciali.length){
+      H.push('<nav class="menu-nav">'+navBtns.join('')+'</nav>');
     }
 
-    var chips=[];
+    var chips=[]; // solo categorie del menù alla carta
     var body=[];
 
-    // ---- intestazione fissa del menù standard del locale ----
-    body.push('<div class="house-sep"><span>Menù della Casa</span></div>');
-
-    // ---- pranzo lavoro (menù del giorno) — solo quando attivo ----
+    // ---- 1) MENÙ DEL GIORNO (per primo, sfondo distinto) ----
     if(lunchOn){
       function lines(arr,withPrice){ return (arr||[]).filter(function(x){return x&&x.nome}).map(function(x){
         return itemHTML({nome:x.nome,prezzo:withPrice?x.prezzo:'',alg:[]}); }).join(''); }
-      var inner='';
-      if((lv.primi||[]).length) inner+=section('l-primi','Primi del giorno',lines(lv.primi,false)), chips.push(['l-primi','Primi del giorno']);
-      if((lv.secondi||[]).length) inner+=section('l-secondi','Secondi del giorno',lines(lv.secondi,false)), chips.push(['l-secondi','Secondi del giorno']);
-      if((lv.contorni||[]).length) inner+=section('l-contorni','Contorni del giorno',lines(lv.contorni,false)), chips.push(['l-contorni','Contorni']);
-      if((lv.chef||[]).length) inner+=section('l-chef','Consigli dello chef',lines(lv.chef,true)), chips.push(['l-chef','Consigli chef']);
+      var dg='';
+      if((lv.primi||[]).length) dg+=section('l-primi','Primi del giorno',lines(lv.primi,false));
+      if((lv.secondi||[]).length) dg+=section('l-secondi','Secondi del giorno',lines(lv.secondi,false));
+      if((lv.contorni||[]).length) dg+=section('l-contorni','Contorni del giorno',lines(lv.contorni,false));
+      if((lv.chef||[]).length) dg+=section('l-chef','Consigli dello chef',lines(lv.chef,true));
       var f=lv.formule||{};
       if(f.completo||f.primo||f.secondo){
         var fo='<div class="formule">';
@@ -307,23 +320,35 @@ footer .f-cop{font-size:12px}
         if(f.primo)fo+='<div class="formula"><div class="ft">Menù Primo</div><div class="fp">€ '+esc(f.primo)+'</div><div class="fd">Primo · Acqua o bibita o ¼ di vino</div></div>';
         if(f.secondo)fo+='<div class="formula"><div class="ft">Menù Secondo</div><div class="fp">€ '+esc(f.secondo)+'</div><div class="fd">Secondo + Contorno · Acqua o bibita o ¼ di vino</div></div>';
         fo+='</div>';
-        inner+=section('l-formule','Le formule',fo); chips.push(['l-formule','Formule']);
+        dg+=section('l-formule','Le formule',fo);
       }
-      body.push(inner);
+      body.push('<section class="day-menu" id="sec-giorno">'+
+        '<div class="day-head"><div class="t">Menù del Giorno</div><div class="s">Pranzo di lavoro · disponibile ora</div></div>'+
+        dg+'</section>');
     }
 
-    // ---- standard ----
+    // ---- 2) MENÙ ALLA CARTA (standard del locale) ----
+    var cartaInner='';
     var order=data.order||Object.keys(data.standard||{});
     order.forEach(function(cat){
       var items=(data.standard&&data.standard[cat])||[];
       if(!items.length)return;
       var inner=items.map(itemHTML).join('');
       var id='s-'+cat.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-      body.push(section(id,cat,inner));
+      cartaInner+=section(id,cat,inner);
       chips.push([id,cat]);
     });
+    var chipsHTML = chips.length
+      ? '<nav class="chips">'+chips.map(function(c){return '<a href="#'+c[0]+'">'+esc(c[1])+'</a>';}).join('')+'<a href="#allergeni">Allergeni</a></nav>'
+      : '';
+    body.push('<section id="sec-carta" class="carta"><div class="house-sep"><span>Menù alla Carta</span></div>'+chipsHTML+cartaInner+'</section>');
 
-    // ---- allergeni ----
+    // ---- 3) MENÙ SPECIALI (richiamati dai bottoni in alto) ----
+    if(speciali.length){
+      body.push(speciali.map(specialSection).join(''));
+    }
+
+    // ---- 4) Allergeni ----
     var alg=data.allergeni||[];
     if(alg.length){
       var ag='<div class="alg-grid">'+alg.map(function(a){
@@ -332,15 +357,6 @@ footer .f-cop{font-size:12px}
       body.push('<section class="alg-legend" id="allergeni"><h2>Allergeni</h2>'+ag+'</section>');
     }
 
-    // menù speciali: sezioni in cima (le chip NON vengono aggiunte: i menù speciali sono già in evidenza nei pulsanti rossi in alto)
-    if(speciali.length){
-      body.unshift(speciali.map(specialSection).join(''));
-    }
-
-    // chips nav
-    var chipsHTML='<nav class="chips">'+chips.map(function(c){return '<a href="#'+c[0]+'">'+esc(c[1])+'</a>';}).join('')+'<a href="#allergeni">Allergeni</a></nav>';
-
-    H.push(chipsHTML);
     H.push(body.join(''));
 
     var _cont=(st.contatti||'').trim(), _addr=_cont, _tel='';
@@ -349,11 +365,11 @@ footer .f-cop{font-size:12px}
     H.push('<footer><div class="c">'+esc((st.nome||'RUBINO ROSSO').toUpperCase())+' · RISTORANTE PIZZERIA</div>'+
       '<div class="f-line">'+esc(_addr)+'</div>'+
       (_tel?'<div class="f-line">'+esc(_tel)+'</div>':'')+
-      '<a href="https://synergytool.it" target="_blank" rel="noopener" class="f-brand"><span class="f-cop">&copy;</span> <img src="/assets/synergy-mark.png" alt="Synergy Tool"> Synergy Tool Menu Restaurant &middot; ver. 1.20</a></footer>');
+      '<a href="https://synergytool.it" target="_blank" rel="noopener" class="f-brand"><span class="f-cop">&copy;</span> <img src="/assets/synergy-mark.png" alt="Synergy Tool"> Synergy Tool Menu Restaurant &middot; ver. 1.30</a></footer>');
 
     document.getElementById('page').innerHTML=H.join('');
     // smooth scroll
-    [].forEach.call(document.querySelectorAll('.chips a'),function(a){
+    [].forEach.call(document.querySelectorAll('.chips a, .menu-nav a'),function(a){
       a.addEventListener('click',function(e){var t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});
     });
   }
