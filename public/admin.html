@@ -396,7 +396,20 @@ textarea{min-height:56px;resize:vertical}
   function addSezRow(titolo,voci){
     var d=document.createElement('div'); d.className='card'; d.style.padding='10px'; d.style.margin='8px 0';
     d.innerHTML='<div class="row2" style="margin-bottom:6px"><input class="sezt" placeholder="Nome portata (es. Antipasti)" value="'+esc(titolo||'')+'" style="flex:1"><button class="icbtn sezdel" type="button">🗑</button></div>'+
-      '<textarea class="sezv" placeholder="Un piatto per riga">'+esc((voci||[]).join('\n'))+'</textarea>';
+      '<div class="sezlines"></div>'+
+      '<button class="btn ghost sm sezadd" type="button">+ piatto</button>';
+    var box=d.querySelector('.sezlines');
+    function dish(nome,prezzo){
+      var r=document.createElement('div'); r.className='linerow';
+      r.innerHTML='<input class="nm" placeholder="nome piatto" value="'+esc(nome||'')+'"><input class="pr" placeholder="€" value="'+esc(prezzo||'')+'"><button class="icbtn" type="button">🗑</button>';
+      r.querySelector('.icbtn').onclick=function(){r.remove();};
+      box.appendChild(r);
+    }
+    // compatibile: vecchie voci erano stringhe, ora {nome,prezzo}. Mantiene l'ordine.
+    (voci&&voci.length?voci:['']).forEach(function(v){
+      if(v&&typeof v==='object') dish(v.nome,v.prezzo); else dish(v||'','');
+    });
+    d.querySelector('.sezadd').onclick=function(){dish('','');};
     d.querySelector('.sezdel').onclick=function(){d.remove()};
     $('#sp-sezioni').appendChild(d);
   }
@@ -422,7 +435,10 @@ textarea{min-height:56px;resize:vertical}
   $('#sp-save').onclick=function(){
     var sezioni=$$('#sp-sezioni .card').map(function(c){
       var t=c.querySelector('.sezt').value.trim();
-      var voci=c.querySelector('.sezv').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
+      var voci=[].map.call(c.querySelectorAll('.sezlines .linerow'),function(r){
+        var nm=(r.querySelector('.nm').value||'').trim(); if(!nm)return null;
+        return {nome:nm, prezzo:(r.querySelector('.pr').value||'').trim()};
+      }).filter(Boolean);
       if(!t&&!voci.length)return null;
       return {titolo:t,voci:voci};
     }).filter(Boolean);

@@ -72,8 +72,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .day-head{text-align:center;padding:20px 0 4px}
 .day-head .t{font-family:"Pinyon Script",cursive;color:var(--ruby);font-size:clamp(36px,11vw,56px);line-height:1}
 .day-head .s{font-family:"Cinzel",serif;text-transform:uppercase;letter-spacing:.2em;font-size:11px;color:#9a7b3c;margin-top:8px}
-.carta{margin-top:10px}
-@media(max-width:600px){.day-menu{padding:4px 12px 16px;margin:16px 0 22px;border-radius:16px}.day-head{padding:14px 0 2px}}
+.carta{margin-top:26px}
+.carta-head{text-align:center;padding:2px 0 2px;margin-bottom:6px}
+.carta-head .t{font-family:"Pinyon Script",cursive;color:var(--ruby);font-size:clamp(36px,11vw,56px);line-height:1}
+@media(max-width:600px){.day-menu{padding:4px 12px 16px;margin:16px 0 24px;border-radius:16px}.day-head{padding:14px 0 2px}.carta{margin-top:22px}}
 
 .item{padding:11px 0;border-bottom:1px dotted #d9c9ad}
 .item:last-child{border-bottom:0}
@@ -110,6 +112,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .special .sp-sec h3{font-family:"Cinzel",serif;color:var(--ruby);font-size:13px;letter-spacing:.1em;text-align:center;margin:0 0 4px;text-transform:uppercase}
 .special .sp-sec .rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 8px;max-width:150px}
 .special .dish2{text-align:center;font-size:16px;padding:3px 0;color:var(--ink)}
+.special .dish2.pr{display:flex;align-items:baseline;gap:8px;text-align:left;padding:5px 0}
+.special .dish2.pr .dn{font-weight:600}
+.special .dish2.pr .sp-lead{flex:1;border-bottom:1px dotted var(--soft);opacity:.6;transform:translateY(-4px);min-width:12px}
+.special .dish2.pr .sp-pr{font-weight:800;color:var(--ruby);white-space:nowrap}
 .special .sp-price{text-align:center;margin-top:16px}
 .special .sp-price .p{display:inline-block;background:var(--ruby);color:#fff;font-weight:800;font-size:22px;padding:8px 24px;border-radius:12px;border:2px solid var(--gold-l)}
 .special .sp-price .pb{display:block;color:var(--soft);font-size:14px;margin-top:8px;font-weight:700}
@@ -262,8 +268,19 @@ footer .f-cop{font-size:12px}
         '<img class="sp-img" src="'+esc(s.immagine)+'" alt="'+esc(s.titolo||'Menù speciale')+'" data-zoom="1"></section>';
     }
     var secs=(s.sezioni||[]).map(function(sec){
-      var voci=(sec.voci||[]).filter(Boolean).map(function(v){return '<div class="dish2">'+esc(v)+'</div>';}).join('');
-      if(!voci)return '';
+      // compatibile: vecchie voci stringhe, nuove {nome,prezzo}. Ordine mantenuto.
+      var list=(sec.voci||[]).map(function(v){
+        return (v&&typeof v==='object')?{nome:v.nome,prezzo:v.prezzo||''}:{nome:v,prezzo:''};
+      }).filter(function(x){return x.nome;});
+      if(!list.length)return '';
+      var secHasPrice=list.some(function(x){return x.prezzo;});
+      var voci=list.map(function(x){
+        if(secHasPrice){
+          var pr=x.prezzo?'<span class="sp-lead"></span><span class="sp-pr">'+(/€/.test(x.prezzo)?'':'€')+esc(String(x.prezzo)).replace('€','')+'</span>':'';
+          return '<div class="dish2 pr"><span class="dn">'+esc(x.nome)+'</span>'+pr+'</div>';
+        }
+        return '<div class="dish2">'+esc(x.nome)+'</div>';
+      }).join('');
       return '<div class="sp-sec"><h3>'+esc(sec.titolo)+'</h3><div class="rule"></div>'+voci+'</div>';
     }).join('');
     var price = s.prezzo ? '<div class="sp-price"><span class="p">€ '+esc(s.prezzo)+(s.prezzoBambini?'':' a persona')+'</span>'+
@@ -347,7 +364,7 @@ footer .f-cop{font-size:12px}
     var chipsHTML = chips.length
       ? '<nav class="chips">'+chips.map(function(c){return '<a href="#'+c[0]+'">'+esc(c[1])+'</a>';}).join('')+'<a href="#allergeni">Allergeni</a></nav>'
       : '';
-    body.push('<section id="sec-carta" class="carta"><div class="house-sep"><span>Menù alla Carta</span></div>'+chipsHTML+cartaInner+'</section>');
+    body.push('<section id="sec-carta" class="carta"><div class="carta-head"><div class="t">Menù alla Carta</div></div>'+chipsHTML+cartaInner+'</section>');
 
     // ---- 3) MENÙ SPECIALI (richiamati dai bottoni in alto) ----
     if(speciali.length){
